@@ -3,10 +3,9 @@ import CommentsIcon from '../../assets/comments-icon.svg';
 import HeartIcon from '../../assets/heart-icon.svg';
 import ShareIcon from '../../assets/messenger-icon.svg';
 import ProfilePlaceholder from '../../assets/profile-placeholder-icon.svg';
-import { typography } from '../styles/typography'
-import { colors } from '../styles/colors'
+import { typography } from '../styles/typography';
 
-//function for profile 
+//function for profile
 function ProfileRow({
   username,
   org,
@@ -22,15 +21,53 @@ function ProfileRow({
 
       <View style={{ marginLeft: 12 }}>
         <Text style={typography.p1}>
-          <Text style={{ fontWeight: '600' }}>{username}</Text>
-          {' '}at{' '}
+          <Text style={{ fontWeight: '600' }}>{username}</Text> at{' '}
           <Text style={{ fontWeight: '600' }}>{org}</Text>
         </Text>
 
-        <Text style={[typography.p2, { color: '#999' }]}>
-          {location}
-        </Text>
+        <Text style={[typography.p2, { color: 'gray' }]}>{location}</Text>
       </View>
+    </View>
+  );
+}
+
+//engagement func
+function EngagementRow({
+  likes,
+  commentsText,
+  date,
+}: {
+  likes: number;
+  commentsText: string;
+  date: string;
+}) {
+  return (
+    <View>
+      <View style={{ flexDirection: 'row', marginTop: 8 }}>
+        <Text style={{ fontSize: 12, color: 'black', marginRight: 16 }}>
+          {likes} likes
+        </Text>
+        <Text style={{ fontSize: 12, color: 'black' }}>{commentsText}</Text>
+      </View>
+
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginTop: 10,
+        }}
+      >
+        <View style={{ flexDirection: 'row' }}>
+          <HeartIcon width={24} height={24} />
+          <View style={{ width: 16 }} />
+          <CommentsIcon width={24} height={24} />
+        </View>
+
+        <ShareIcon width={24} height={24} />
+      </View>
+
+      <Text style={{ marginTop: 8, fontSize: 12, color: 'gray' }}>{date}</Text>
     </View>
   );
 }
@@ -40,7 +77,11 @@ export default function App() {
     <View style={styles.container}>
       <View style={styles.content}>
         <ScrollView style={styles.scrollContent}>
-          <ProfileRow username="etam3" org="Mission Bit" location="San Francisco, CA"/>
+          <ProfileRow
+            username="etam3"
+            org="Mission Bit"
+            location="San Francisco, CA"
+          />
           <Image
             source={{
               uri: 'https://cdn.britannica.com/51/178051-050-3B786A55/San-Francisco.jpg',
@@ -57,16 +98,18 @@ export default function App() {
             other software engineers interested in volunteering! Sign-up here:
             https://missionbit.org/get-involved/volunteer-with-us/
           </Text>
+          <EngagementRow
+            likes={3}
+            commentsText="View 2 comments"
+            date="February 1"
+          />
 
-          <Text>3 Likes</Text>
-          <Text>View 2 Comments</Text>
-          <HeartIcon width={24} height={24} />
-          <CommentsIcon width={24} height={24} />
-          <ShareIcon width={24} height={24} />
-
-          <Text>February 1</Text>
-
-          <ProfileRow username="carolyn123" org="Boys and Girls Club" location="Oakland, CA"/>
+          <ProfileRow
+            username="carolyn123"
+            org="Boys and Girls Club"
+            location="Oakland, CA"
+          />
+          <Text>I recently volunteered at my local Boys and Girls club!</Text>
         </ScrollView>
       </View>
     </View>
