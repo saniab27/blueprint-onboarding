@@ -3,15 +3,44 @@ import CommentsIcon from '../../assets/comments-icon.svg';
 import HeartIcon from '../../assets/heart-icon.svg';
 import ShareIcon from '../../assets/messenger-icon.svg';
 import ProfilePlaceholder from '../../assets/profile-placeholder-icon.svg';
+import { typography } from '../styles/typography'
+import { colors } from '../styles/colors'
+
+//function for profile 
+function ProfileRow({
+  username,
+  org,
+  location,
+}: {
+  username: string;
+  org: string;
+  location: string;
+}) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <ProfilePlaceholder width={40} height={40} />
+
+      <View style={{ marginLeft: 12 }}>
+        <Text style={typography.p1}>
+          <Text style={{ fontWeight: '600' }}>{username}</Text>
+          {' '}at{' '}
+          <Text style={{ fontWeight: '600' }}>{org}</Text>
+        </Text>
+
+        <Text style={[typography.p2, { color: '#999' }]}>
+          {location}
+        </Text>
+      </View>
+    </View>
+  );
+}
 
 export default function App() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
         <ScrollView style={styles.scrollContent}>
-          <ProfilePlaceholder width={24} height={24} />
-          <Text>etam3 at Mission Bit</Text>
-          <Text>San Francisco, CA</Text>
+          <ProfileRow username="etam3" org="Mission Bit" location="San Francisco, CA"/>
           <Image
             source={{
               uri: 'https://cdn.britannica.com/51/178051-050-3B786A55/San-Francisco.jpg',
@@ -37,10 +66,7 @@ export default function App() {
 
           <Text>February 1</Text>
 
-          <ProfilePlaceholder width={24} height={24} />
-          <Text>carolyn123 at Boys and Girls Club</Text>
-          <Text>Oakland, CA</Text>
-          <Text>I recently volunteered at my local Boys and Girls Club!</Text>
+          <ProfileRow username="carolyn123" org="Boys and Girls Club" location="Oakland, CA"/>
         </ScrollView>
       </View>
     </View>
