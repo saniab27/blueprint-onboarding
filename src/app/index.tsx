@@ -104,6 +104,7 @@ export default function App() {
             date="February 1"
           />
 
+          <View style={styles.divider} />
           <ProfileRow
             username="carolyn123"
             org="Boys and Girls Club"
@@ -147,5 +148,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16, //adds padding left/right
     paddingTop: 16,
     paddingBottom: 16,
+  },
+
+  divider: {
+    height: 1,
+    backgroundColor: '#e6e6e6',
+    marginVertical: 16,
+    marginHorizontal: -16, //removes the scroll view margin
   },
 });
