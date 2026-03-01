@@ -26,7 +26,7 @@ function StackLayout() {
             headerStyle: {
               backgroundColor: '#fafafa',
             },
-            headerShadowVisible: true,
+            headerShadowVisible: false,
           }}
         />
       </Stack>

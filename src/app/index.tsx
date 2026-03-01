@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import CommentsIcon from '../../assets/comments-icon.svg';
 import HeartIcon from '../../assets/heart-icon.svg';
 import ShareIcon from '../../assets/messenger-icon.svg';
@@ -8,15 +8,16 @@ export default function App() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <ScrollView>
+        <ScrollView style={styles.scrollContent}>
           <ProfilePlaceholder width={24} height={24} />
           <Text>etam3 at Mission Bit</Text>
           <Text>San Francisco, CA</Text>
-
-          <Text>
-            Image Link:
-            https://cdn.britannica.com/51/178051-050-3B786A55/San-Francisco.jpg
-          </Text>
+          <Image
+            source={{
+              uri: 'https://cdn.britannica.com/51/178051-050-3B786A55/San-Francisco.jpg',
+            }}
+            style={styles.postImage}
+          />
 
           <Text>
             This past weekend, I taught at Mission Bit. I was working with a
@@ -63,5 +64,19 @@ const styles = StyleSheet.create({
     position: 'relative',
     borderWidth: 1,
     borderColor: 'black',
+  },
+
+  postImage: {
+    width: '100%',
+    aspectRatio: 4 / 3, //better than fixed height
+    borderRadius: 12, //cuts off corners
+    marginVertical: 12, //space above/below image
+    overflow: 'hidden', //ensures image is clipped to rounded shape
+  },
+
+  scrollContent: {
+    paddingHorizontal: 16, //adds padding left/right
+    paddingTop: 16,
+    paddingBottom: 16,
   },
 });
