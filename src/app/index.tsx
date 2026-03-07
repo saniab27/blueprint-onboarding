@@ -1,45 +1,88 @@
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import CommentsIcon from '../../assets/comments-icon.svg';
-import HeartIcon from '../../assets/heart-icon.svg';
-import ShareIcon from '../../assets/messenger-icon.svg';
-import ProfilePlaceholder from '../../assets/profile-placeholder-icon.svg';
+import {
+  getAllPosts,
+  getLocationById,
+  PostData,
+} from '../../api/supabase/queries/query';
+import Post from '../components/Post';
+
+type DisplayPost = {
+  id: number;
+  username: string;
+  npo: string;
+  city: string;
+  state: string;
+  text: string;
+  image: string | null;
+  likeCount: number;
+};
 
 export default function App() {
+  const [posts, setPosts] = useState<DisplayPost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadPosts() {
+      try {
+        const postData: PostData[] = await getAllPosts();
+
+        const formattedPosts: DisplayPost[] = await Promise.all(
+          postData.map(async post => {
+            const location = await getLocationById(post.location_id);
+
+            return {
+              id: post.id,
+              username: post.user_name,
+              npo: post.npo_name,
+              city: location.city_name,
+              state: location.state_abbr,
+              text: post.post_text,
+              image: post.image_link,
+              likeCount: post.num_likes,
+            };
+          }),
+        );
+
+        setPosts(formattedPosts);
+      } catch (error) {
+        console.log(error);
+      }
+
+      setLoading(false);
+    }
+
+    loadPosts();
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <ScrollView>
-          <ProfilePlaceholder width={24} height={24} />
-          <Text>etam3 at Mission Bit</Text>
-          <Text>San Francisco, CA</Text>
-
-          <Text>
-            Image Link:
-            https://cdn.britannica.com/51/178051-050-3B786A55/San-Francisco.jpg
-          </Text>
-
-          <Text>
-            This past weekend, I taught at Mission Bit. I was working with a
-            group of high school students who were building their first web
-            pages. I really enjoyed being able to help guide 10 students on
-            learning CS fundamentals through a project! They were all really
-            eager to learn, and I'm glad I signed up. Highly recommend to any
-            other software engineers interested in volunteering! Sign-up here:
-            https://missionbit.org/get-involved/volunteer-with-us/
-          </Text>
-
-          <Text>3 Likes</Text>
-          <Text>View 2 Comments</Text>
-          <HeartIcon width={24} height={24} />
-          <CommentsIcon width={24} height={24} />
-          <ShareIcon width={24} height={24} />
-
-          <Text>February 1</Text>
-
-          <ProfilePlaceholder width={24} height={24} />
-          <Text>carolyn123 at Boys and Girls Club</Text>
-          <Text>Oakland, CA</Text>
-          <Text>I recently volunteered at my local Boys and Girls Club!</Text>
+        <ScrollView contentContainerStyle={styles.scrollContent}>
+          {posts.map((post, index) => (
+            <View key={post.id}>
+              <Post
+                username={post.username}
+                npo={post.npo}
+                city={post.city}
+                state={post.state}
+                text={post.text}
+                image={post.image}
+                likeCount={post.likeCount}
+              />
+              {index < posts.length - 1 ? (
+                <View style={styles.divider} />
+              ) : null}
+            </View>
+          ))}
         </ScrollView>
       </View>
     </View>
@@ -63,5 +106,14 @@ const styles = StyleSheet.create({
     position: 'relative',
     borderWidth: 1,
     borderColor: 'black',
+  },
+  scrollContent: {
+    paddingTop: 16,
+    paddingBottom: 16,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: '#e6e6e6',
+    marginVertical: 16,
   },
 });
